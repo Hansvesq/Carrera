@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="12K">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23000'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='middle' font-family='-apple-system,Helvetica' font-size='72' font-weight='800' fill='%23FF9F0A'%3E12K%3C/text%3E%3C/svg%3E">
+<title>12K · Hans</title>
+<style>
+:root {
+  --bg: #000;
+  --bg-card: #1C1C1E;
+  --bg-card-2: #2C2C2E;
+  --bg-card-3: #3A3A3C;
+  --sep: rgba(84,84,88,0.4);
+  --label: #FFFFFF;
+  --label-2: rgba(235,235,245,0.6);
+  --label-3: rgba(235,235,245,0.3);
+  --label-4: rgba(235,235,245,0.18);
+  --orange: #FF9F0A;
+  --red: #FF453A;
+  --yellow: #FFD60A;
+  --green: #30D158;
+  --mint: #66D4CF;
+  --blue: #0A84FF;
+  --indigo: #5E5CE6;
+  --purple: #BF5AF2;
+  --pink: #FF375F;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  position: relative;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar { display: none; }
+
+/* ═══════════════ HERO ═══════════════ */
+.hero {
+  padding: calc(env(safe-area-inset-top) + 16px) 20px 24px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,159,10,0.12) 0%, rgba(255,69,58,0.06) 30%, transparent 60%), #000;
+  position: relative;
+}
+
+.hero-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, var(--yellow), var(--orange), var(--red));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 12px;
+  color: var(--label-3);
+  text-align: center;
+  margin-bottom: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.ring-svg {
+  width: 240px;
+  height: 240px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255,255,255,0.07);
+  stroke-width: 16;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 16;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s cubic-bezier(0.25, 1, 0.5, 1);
+  filter: drop-shadow(0 0 12px rgba(255,159,10,0.5));
+}
+
+.ring-content {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.ring-days {
+  font-size: 80px;
+  font-weight: 800;
+  letter-spacing: -4px;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFC457 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ring-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--label-2);
+  margin-top: 6px;
+}
+
+.ring-meta {
+  font-size: 11px;
+  color: var(--label-3);
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.time-box {
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  padding: 14px 8px 11px;
+  text-align: center;
+}
+
+.time-num {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--label);
+}
+
+.time-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--label-3);
+  margin-top: 6px;
+}
+
+/* ═══════════════ CONTENT ═══════════════ */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px calc(env(safe-area-inset-bottom) + 100px);
+  -webkit-overflow-scrolling: touch;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade {
+  animation: fadeIn 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ═══════════════ CARDS ═══════════════ */
+.card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.card-glow-orange {
+  background: linear-gradient(135deg, rgba(255,159,10,0.12) 0%, rgba(28,28,30,1) 60%);
+  border: 1px solid rgba(255,159,10,0.25);
+}
+
+.card-glow-yellow {
+  background: linear-gradient(135deg, rgba(255,214,10,0.12) 0%, rgba(28,28,30,1) 60%);
+  border: 1px solid rgba(255,214,10,0.25);
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--label-2);
+  text-transform: uppercase;
+  margin: 26px 6px 10px;
+}
+
+.section-title:first-child { margin-top: 6px; }
+
+/* ═══════════════ BADGE ═══════════════ */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.workout-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--label);
+}
+
+.workout-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--label-2);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chip {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ═══════════════ BUTTON ═══════════════ */
+.btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: rgba(255,255,255,0.1);
+  color: var(--label);
+  transition: all 0.15s;
+  -webkit-appearance: none;
+  margin-top: 16px;
+  font-family: inherit;
+}
+
+.btn:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.btn-done {
+  background: var(--green);
+  color: #000;
+}
+
+/* ═══════════════ EX LIST ═══════════════ */
+.ex {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--sep);
+}
+
+.ex:last-child { border-bottom: none; }
+
+.ex-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,159,10,0.18);
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-body { flex: 1; min-width: 0; }
+
+.ex-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--label);
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.ex-detail {
+  font-size: 12px;
+  color: var(--label-3);
+  line-height: 1.4;
+}
+
+.ex-time {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ═══════════════ RULE ═══════════════ */
+.rule {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--sep);
+  font-size: 14px;
+  color: var(--label-2);
+  line-height: 1.5;
+}
+
+.rule:last-child { border-bottom: none; }
+
+.rule-dot {
+  color: var(--orange);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ═══════════════ DATE STRIP ═══════════════ */
+.date-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.date-day {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--label);
+}
+
+.date-counter {
+  font-size: 12px;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ═══════════════ CALENDAR ═══════════════ */
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border-radius: 14px;
+}
+
+.cal-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--label-2);
+  font-weight: 500;
+}
+
+.cal-leg-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.cal-head {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.cal-head-cell {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--label-3);
+  padding: 4px 0;
+  letter-spacing: 0.5px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.15s;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+}
+
+.cal-cell:active { transform: scale(0.9); }
+
+.cal-cell-today::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 11px;
+  border: 2px solid currentColor;
+  pointer-events: none;
+}
+
+.cal-cell-done::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.cal-cell-race {
+  background: linear-gradient(135deg, var(--yellow), var(--red)) !important;
+  color: #000 !important;
+}
+
+/* ═══════════════ SEGMENTED CONTROL ═══════════════ */
+.segment {
+  display: flex;
+  background: rgba(118,118,128,0.24);
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 14px;
+}
+
+.segment button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 10px 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.segment button.active {
+  background: rgba(120,120,128,0.45);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ═══════════════ TAB BAR ═══════════════ */
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(20,20,22,0.85);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-top: 0.5px solid var(--sep);
+  display: flex;
+  padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px);
+  z-index: 100;
+}
+
+.tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--label-3);
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: color 0.2s;
+}
+
+.tab.active { color: var(--orange); }
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.tab-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ═══════════════ MODAL (BOTTOM SHEET) ═══════════════ */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.modal-bg.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  background: #1C1C1E;
+  border-radius: 22px 22px 0 0;
+  padding: 16px 20px calc(env(safe-area-inset-bottom) + 24px);
+  max-height: 80vh;
+  overflow-y: auto;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+}
+
+.modal-bg.show .modal { transform: translateY(0); }
+
+.modal-handle {
+  width: 36px;
+  height: 5px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 3px;
+  margin: 0 auto 18px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: var(--label-2);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.modal h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--label-2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ═══════════════ BLOCKS ═══════════════ */
+.block {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  margin-bottom: 10px;
+}
+
+.block-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.block-date {
+  font-size: 11px;
+  color: var(--label-3);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.block-desc {
+  font-size: 14px;
+  color: var(--label-2);
+  line-height: 1.45;
+}
+
+/* ═══════════════ MEAL ROW ═══════════════ */
+.meal {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 0.5px solid var(--sep);
+  align-items: flex-start;
+}
+
+.meal:last-child { border-bottom: none; }
+
+.meal-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+  width: 100px;
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+.meal-food {
+  font-size: 14px;
+  color: var(--label-2);
+  line-height: 1.45;
+}
+
+/* ═══════════════ SUPPLEMENT ═══════════════ */
+.supp {
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+
+.supp-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--label);
+}
+
+.supp-meta {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.supp-why {
+  font-size: 13px;
+  color: var(--label-2);
+  line-height: 1.5;
+}
+
+/* ═══════════════ MENTAL ═══════════════ */
+.mental {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--yellow);
+  margin-bottom: 10px;
+}
+
+.mental-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+
+.mental-desc {
+  font-size: 14px;
+  color: var(--label-2);
+  line-height: 1.5;
+}
+
+/* ═══════════════ MOTIV BANNER ═══════════════ */
+.motiv {
+  background: linear-gradient(135deg, rgba(255,159,10,0.16) 0%, rgba(255,69,58,0.08) 100%);
+  border: 1px solid rgba(255,159,10,0.3);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.motiv-text {
+  font-size: 13px;
+  color: var(--orange);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.warn {
+  background: linear-gradient(135deg, rgba(255,214,10,0.14) 0%, rgba(255,159,10,0.06) 100%);
+  border: 1px solid rgba(255,214,10,0.3);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.warn-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--yellow);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hero" id="hero"></header>
+  <main class="content" id="content"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-handle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════════════════
+const START = new Date('2026-05-15T00:00:00');
+const RACE  = new Date('2026-07-25T16:00:00');
+const TOTAL = 71;
+
+const TC = {
+  RUN_EASY:      {c:'#0A84FF', bg:'rgba(10,132,255,0.18)',  bdr:'rgba(10,132,255,0.4)'},
+  RUN_LONG:      {c:'#FF9F0A', bg:'rgba(255,159,10,0.18)',  bdr:'rgba(255,159,10,0.4)'},
+  RUN_STRIDES:   {c:'#30D158', bg:'rgba(48,209,88,0.18)',   bdr:'rgba(48,209,88,0.4)'},
+  RUN_INTERVALS: {c:'#FF453A', bg:'rgba(255,69,58,0.18)',   bdr:'rgba(255,69,58,0.4)'},
+  RUN_TEMPO:     {c:'#FFD60A', bg:'rgba(255,214,10,0.18)',  bdr:'rgba(255,214,10,0.4)'},
+  RUN_SIMULACRO: {c:'#FF375F', bg:'rgba(255,55,95,0.18)',   bdr:'rgba(255,55,95,0.4)'},
+  GYM:           {c:'#BF5AF2', bg:'rgba(191,90,242,0.18)',  bdr:'rgba(191,90,242,0.4)'},
+  REST:          {c:'#8E8E93', bg:'rgba(142,142,147,0.15)', bdr:'rgba(142,142,147,0.3)'},
+  RACE:          {c:'#FFD60A', bg:'rgba(255,214,10,0.22)',  bdr:'rgba(255,214,10,0.5)'},
+};
+
+const MO = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const DE = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+const pad = n => String(n).padStart(2,'0');
+
+function getDayNum() {
+  const now = new Date(); now.setHours(0,0,0,0);
+  const s = new Date(START); s.setHours(0,0,0,0);
+  return Math.max(1, Math.min(72, Math.floor((now - s) / 86400000) + 1));
+}
+function getDate(n) { const d = new Date(START); d.setDate(d.getDate() + n - 1); return d; }
+function fmt(d) { return DE[d.getDay()] + ' ' + d.getDate() + ' ' + MO[d.getMonth()]; }
+function fmtFull(d) { return DE[d.getDay()] + ', ' + d.getDate() + ' de ' + MO[d.getMonth()]; }
+
+// ═══════════════════════════════════════════════════════════
+// TRAINING PLAN GENERATOR
+// ═══════════════════════════════════════════════════════════
+function plan(n) {
+  if (n < 1 || n > 72) return null;
+  if (n === 72) return {
+    type:'RACE', badge:'CARRERA 🏁', label:'CARRERA — 12KM', km:12, pace:'5:30-5:50/km',
+    desc:'¡El momento llegó! 4:00pm. Salí conservador los primeros 3km, acelerá en el km 6, dejá todo en los últimos 3km. Confiá en el entrenamiento.'
+  };
+
+  const w = Math.ceil(n / 7), d = (n - 1) % 7;
+
+  // BLOCK 1: Weeks 1-3 (Base)
+  if (w <= 3) {
+    const lk = 6 + w;
+    return [
+      {type:'RUN_EASY',    badge:'FÁCIL',     label:'Carrera Fácil',           km:4,  pace:'6:30-7:00/km', desc:'Ritmo conversacional. Si no podés hablar en frases cortas, vas muy rápido. Pisada mediopié, hombros relajados.'},
+      {type:'GYM',         badge:'GIMNASIO',  label:'Gimnasio — Tren Superior',                            desc:'Pecho, bíceps, tríceps, hombros. Reducí aislamiento. OBLIGATORIO: plancha 3×45s, dead bug 3×10, bird dog 3×10.'},
+      {type:'RUN_LONG',    badge:'RUN LARGO', label:'Run Largo — '+lk+'km',    km:lk, pace:'6:45-7:15/km', desc:'El run más importante de la semana. Terminarla es el único objetivo. Sin importar el tiempo. Hidratate cada 20min.'},
+      {type:'REST',        badge:'DESCANSO',  label:'Descanso Activo',                                     desc:'Caminata suave 20-30min. Foam roller en pantorrillas y cuádriceps. Dormir 8h mínimo.'},
+      {type:'RUN_EASY',    badge:'FÁCIL',     label:'Carrera Fácil',           km:4,  pace:'6:30-7:00/km', desc:'Segundo run de la semana. Misma intensidad. Técnica: cadencia alta, pasos cortos, brazos relajados.'},
+      {type:'RUN_STRIDES', badge:'STRIDES',   label:'Run + Strides — 5km',     km:5,  pace:'6:20-6:45/km', desc:'4km fácil + 4 strides de 100m al 85% con 60s descanso. Construyen velocidad sin acumular fatiga.'},
+      {type:'GYM',         badge:'GIMNASIO',  label:'Gimnasio — Tren Inferior',                            desc:'Sentadilla, peso muerto, zancadas. Hip thrust 3×15. Band walks 3×15/lado. Plancha 3×45s.'},
+    ][d];
+  }
+
+  // BLOCK 2: Weeks 4-6 (Development)
+  if (w <= 6) {
+    const lk = {4:10, 5:11, 6:12}[w];
+    const w6 = (w === 6)
+      ? '¡PRIMERA VEZ EN 12KM! Solo terminarla. Ese logro ya es enorme. Distancia completa de la carrera.'
+      : 'Ritmo controlado. Empezá conservador. Tomá agua en cada kilómetro.';
+    return [
+      {type:'RUN_INTERVALS', badge:'INTERVALOS',                  label:'Intervalos — 6×400m',                          desc:'2km calentamiento → 6×400m a 5:00-5:20/km con 90s descanso → 1km enfriamiento. Acá se construye la velocidad.'},
+      {type:'GYM',           badge:'GIMNASIO',                    label:'Gimnasio — Tren Superior',                     desc:'Espalda, hombros, bíceps. Core: plancha 3×60s, dead bug, pallof press. Sin pierna pesada hoy.'},
+      {type:'RUN_LONG',      badge: w===6 ? '🔥 HITO' : 'RUN LARGO', label:'Run Largo — '+lk+'km', km:lk, pace:'6:30-6:45/km', desc: w6},
+      {type:'REST',          badge:'DESCANSO',                    label:'Descanso',                                      desc:'Recuperación completa. Foam roller 15min. Estiramiento profundo. Magnesio antes de dormir.'},
+      {type:'RUN_TEMPO',     badge:'TEMPO',                       label:'Tempo Run — 20-25 min',                         desc:'1km calentamiento → 20-25min a 5:30-5:45/km (incómodo pero sostenible) → 1km enfriamiento. Construye el motor aeróbico.'},
+      {type:'RUN_EASY',      badge:'FÁCIL',                       label:'Carrera Fácil — 5km',  km:5, pace:'6:30/km',  desc:'Recovery run. Muy suave. Activar sin fatigar. Si te sentís mal, caminá sin culpa.'},
+      {type:'GYM',           badge:'GIMNASIO',                    label:'Gimnasio — Tren Inferior',                      desc:'Sentadilla con barra, hip thrust pesado, zancadas. Band walks 3×15. Core completo. Prioritizá la técnica.'},
+    ][d];
+  }
+
+  // BLOCK 3: Weeks 7-9 (Speed)
+  if (w <= 9) {
+    const lk = {7:12, 8:13, 9:12}[w];
+    const sim = (w === 9);
+    return [
+      {type:'RUN_INTERVALS',                badge:'INTERVALOS',
+       label: w<=8 ? 'Intervalos — 8×400m' : 'Intervalos — 4×800m',
+       desc: w<=8 ? '2km calentamiento → 8×400m a 4:50-5:10/km con 75s descanso → 1km enfriamiento. Máxima intensidad controlada.'
+                  : '2km calentamiento → 4×800m a 5:00/km con 2min descanso → 1km enfriamiento. Simula el esfuerzo de la carrera.'},
+      {type:'GYM',                          badge:'GIMNASIO',  label:'Gimnasio — Upper Ligero',
+       desc:'Volumen reducido. Solo superior. Sin pierna pesada esta semana. Core: plancha 3×60s.'},
+      {type: sim?'RUN_SIMULACRO':'RUN_LONG', badge: sim?'🔥 SIMULACRO':'RUN LARGO',
+       label: sim ? '🔥 SIMULACRO — 12km' : 'Run Largo — '+lk+'km', km: lk, pace: sim?'5:30-5:50/km':'6:15-6:30/km',
+       desc: sim ? 'Ensayo general. Todo igual que el 25 de julio: tenis, ropa, nutrición, hora. Este run te dice dónde estás realmente.'
+                 : 'Push controlado. Primeros 3km lentos, acelerá en el último tercio.'},
+      {type:'REST',                         badge:'DESCANSO',  label:'Descanso Total',
+       desc:'Descanso real. Dormir 8h mínimo. Foam roller 20min. Hidratación 3.5L.'},
+      {type:'RUN_TEMPO',                    badge:'TEMPO',     label:'Tempo Largo — 30-35 min',
+       desc:'1km cal → 30-35min a 5:20-5:35/km → 1km enf. La sesión tempo más exigente del plan.'},
+      {type:'RUN_EASY',                     badge:'FÁCIL',     label:'Recovery Run — 4km', km:4, pace:'7:00/km',
+       desc:'Muy suave. Piernas frescas para el largo del domingo. No te exijás nada.'},
+      {type:'GYM',                          badge:'GIMNASIO',  label:'Core + Movilidad',
+       desc:'Solo core y movilidad. Foam roller completo. Hip circles, leg swings, band walks. Sin carga de ningún tipo.'},
+    ][d];
+  }
+
+  // BLOCK 4: Taper (days 64-71)
+  const ti = n - 64;
+  const taper = [
+    {type:'RUN_EASY', badge:'TAPER',    label:'Run Suave — 5km',          km:5, pace:'6:30/km',
+     desc:'Primera sesión del taper. Piernas frescas. Ritmo muy tranquilo. Disfrutá.'},
+    {type:'GYM',      badge:'GIMNASIO', label:'Gimnasio — Upper Suave',
+     desc:'Solo tren superior con bajo volumen. Sin pierna. Sin estrés corporal.'},
+    {type:'RUN_EASY', badge:'TAPER',    label:'Activación — 3km',         km:3, pace:'6:00/km',
+     desc:'3km suave + 4 strides de 100m para mantener las piernas despiertas.'},
+    {type:'REST',     badge:'DESCANSO', label:'Descanso Total',
+     desc:'Nada de ejercicio. Hidratate 3.5L. Dormir 8-9h. Confirmar logística de la carrera.'},
+    {type:'REST',     badge:'DESCANSO', label:'Descanso — Preparación',
+     desc:'Sin entrenar. Preparar: tenis, ropa, número de corredor. Comer bien. Dormir temprano.'},
+    {type:'REST',     badge:'DESCANSO', label:'Descanso — Anteayer',
+     desc:'Caminata suave 15min máximo. Hidratación máxima.'},
+    {type:'REST',     badge:'DESCANSO', label:'Día Antes 🏁',
+     desc:'Cena: pasta o arroz + pollo. Sin grasas. Sin alcohol. Dormir antes de las 10pm. Despertador a las 6am.'},
+    {type:'REST',     badge:'DESCANSO', label:'Mañana de Carrera',
+     desc:'Desayuno 3h antes: avena + banana + café negro. Hidratación constante. El trabajo está hecho. Confiá.'},
+  ];
+  return taper[Math.min(ti, 7)] || {type:'REST', badge:'DESCANSO', label:'Descanso', desc:'Día libre.'};
+}
+
+function blockName(n) {
+  const w = Math.ceil(n / 7);
+  if (n === 72) return 'CARRERA';
+  if (w <= 3)  return 'BASE';
+  if (w <= 6)  return 'DESARROLLO';
+  if (w <= 9)  return 'VELOCIDAD';
+  return 'TAPER';
+}
+
+// ═══════════════════════════════════════════════════════════
+// STATIC DATA
+// ═══════════════════════════════════════════════════════════
+const WU = [
+  {n:'Caminata rápida',           d:'3 min',     w:'Eleva temperatura muscular'},
+  {n:'Leg swings frontales',      d:'15 × lado', w:'Activa cadera y flexores'},
+  {n:'Leg swings laterales',      d:'15 × lado', w:'Abre la articulación de cadera'},
+  {n:'Hip circles',               d:'10 × lado', w:'Lubrica la articulación coxal'},
+  {n:'Heel raises lentos',        d:'3 × 15',    w:'Pre-activa la pantorrilla ★ CRÍTICO'},
+  {n:'High knees',                d:'30 seg',    w:'Activa el patrón de carrera'},
+  {n:'Butt kicks',                d:'30 seg',    w:'Activa isquiotibiales'},
+  {n:'Trote muy suave',           d:'2 min',     w:'Transición gradual al ritmo'},
+];
+
+const ST = [
+  {n:'Pantorrilla — Gastrocnemio', d:'60s × lado', c:'Pie contra pared, pierna extendida'},
+  {n:'Pantorrilla — Sóleo',        d:'60s × lado', c:'Igual pero rodilla ligeramente doblada'},
+  {n:'Isquiotibiales',             d:'60s × lado', c:'Pierna extendida sobre superficie elevada'},
+  {n:'Cuádriceps',                 d:'45s × lado', c:'De pie, talón al glúteo'},
+  {n:'Flexores de cadera',         d:'60s × lado', c:'Zancada funda, cadera empujando adelante'},
+  {n:'IT Band',                    d:'45s × lado', c:'Cruce de piernas apoyado en pared'},
+  {n:'Espalda baja',               d:'60s',         c:'Rodillas al pecho acostado'},
+];
+
+const MN = [
+  {t:'Segmentos pequeños',        d:'No pensés en los 12km. Solo llegá a ese árbol, ese poste, esa esquina. Repetí infinitas veces.'},
+  {t:'Chequeo de cuerpo',         d:'"Todo en general" = el cerebro. Dolor localizado y agudo = señal real. Aprendé a distinguir.'},
+  {t:'Respiración 2-2',           d:'Inhalar 2 pasos, exhalar 2 pasos. Baja el cortisol y la percepción de esfuerzo cuando querés parar.'},
+  {t:'Diálogo de proceso',        d:'"Ritmo bien, respiración bien, sigo." Frases concretas, no emocionales vacías.'},
+  {t:'El gobernador central',     d:'Cuando sentís que ya no podés más, todavía tenés 40-60% de reserva. El cerebro alarma antes del límite real.'},
+];
+
+const SP = [
+  {p:1, n:'Creatina Monohidratada', dose:'5g diarios',        when:'Cualquier hora',     why:'Recuperación, potencia, retener músculo mientras bajás grasa. No necesita carga.'},
+  {p:1, n:'Proteína en Polvo',      dose:'25-30g',            when:'Post-run o gym',     why:'Para alcanzar 150-160g diarios de proteína si no llegás con comida real.'},
+  {p:1, n:'Magnesio Glicinato',     dose:'300-400mg',         when:'Antes de dormir',    why:'Previene calambres, mejora sueño, acelera recuperación muscular. Muy subestimado.'},
+  {p:1, n:'Café negro',             dose:'1-2 tazas',         when:'30-45min pre-run',   why:'Mejor ergogénico natural. Mejora rendimiento medible. Gratis si ya tomás café.'},
+  {p:2, n:'Omega-3',                dose:'2-3g',              when:'Con cualquier comida', why:'Reduce inflamación sistémica. Acelera recuperación entre sesiones.'},
+  {p:2, n:'Vitamina D3',            dose:'2,000-4,000 IU',    when:'Con desayuno',       why:'La mayoría están deficientes. Impacta rendimiento, inmunidad y recuperación.'},
+  {p:2, n:'Electrolitos',           dose:'Al gusto',          when:'Runs de +45min',     why:'En Costa Rica con el calor, indispensable. Nuun, Liquid IV o agua+sal+limón.'},
+  {p:3, n:'Beta-Alanina',           dose:'3-4g',              when:'Pre-entrenamiento',  why:'Reduce quemada muscular en intervalos. Puede causar hormigueo — es normal.'},
+];
+
+const MEALS = [
+  {m:'☀️ Desayuno',     f:'Avena con fruta + 3 huevos + café negro'},
+  {m:'🌤 Media mañana', f:'Fruta + nueces o mantequilla de maní'},
+  {m:'🌞 Almuerzo',     f:'Arroz + pollo o carne magra + ensalada + aguacate'},
+  {m:'🏃 Pre-run',      f:'Banana + mantequilla de maní (60-90min antes)'},
+  {m:'⚡ Post-run',     f:'Proteína en polvo + banana (ventana 30min)'},
+  {m:'🌙 Cena',         f:'Proteína magra + vegetales + carbohidrato moderado'},
+];
+
+const RULES = [
+  'Proteína en CADA comida — mínimo 150g/día',
+  'Carbohidratos ANTES y DESPUÉS del entrenamiento',
+  'FUERA: alcohol, azúcar líquida, procesados nocturnos',
+  '3L de agua mínimo. 3.5L en días de entrenamiento',
+  'Dormir 7.5-8h — tan importante como correr',
+  'Meta: bajar 3-4kg. Cada kg = 2s/km más rápido',
+];
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+const state = {
+  tab: 'today',
+  nut: 'pre',
+  done: new Set(),
+  cd: {d:0, h:0, m:0, s:0},
+};
+
+function loadDone() {
+  try {
+    const data = localStorage.getItem('hans12k_done');
+    if (data) state.done = new Set(JSON.parse(data));
+  } catch(e) {}
+}
+function saveDone() {
+  try { localStorage.setItem('hans12k_done', JSON.stringify([...state.done])); } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════════════════
+// SVG ICONS
+// ═══════════════════════════════════════════════════════════
+const ICONS = {
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" stroke="none"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  nutri: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4.97 0-9-4.03-9-9 0-3.87 2.5-7 6-7 1.5 0 2.5 1 3 1.5.5-.5 1.5-1.5 3-1.5 3.5 0 6 3.13 6 7 0 4.97-4.03 9-9 9z"/><path d="M12 7c0-2.5-1-4.5-3-5"/></svg>',
+  recover: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  arsenal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+};
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function badge(type, text) {
+  const t = TC[type] || TC.RUN_EASY;
+  return `<span class="badge" style="background:${t.bg};color:${t.c};border:1px solid ${t.bdr}">${esc(text)}</span>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: HERO
+// ═══════════════════════════════════════════════════════════
+function renderHero() {
+  const today = getDayNum();
+  const daysLeft = Math.max(0, 72 - today);
+  const prog = Math.min(1, (today - 1) / TOTAL);
+  const R = 102;
+  const CIRC = 2 * Math.PI * R;
+  const offset = CIRC * (1 - prog);
+
+  $('hero').innerHTML = `
+    <div class="hero-title">Hans · Race 12K</div>
+    <div class="hero-sub">25 Jul 2026 · 4:00pm · Costa Rica</div>
+
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 240 240">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFD60A"/>
+            <stop offset="50%" stop-color="#FF9F0A"/>
+            <stop offset="100%" stop-color="#FF453A"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="${R}" class="ring-track"/>
+        <circle cx="120" cy="120" r="${R}" class="ring-progress"
+          stroke-dasharray="${CIRC}" stroke-dashoffset="${offset}" id="ringP"/>
+      </svg>
+      <div class="ring-content">
+        <div class="ring-days" id="ringDays">${pad(daysLeft)}</div>
+        <div class="ring-label">días restantes</div>
+        <div class="ring-meta" id="ringMeta">DÍA ${today} / 72 · ${Math.round(prog*100)}%</div>
+      </div>
+    </div>
+
+    <div class="time-row">
+      <div class="time-box"><div class="time-num" id="cdH">${pad(state.cd.h)}</div><div class="time-lbl">horas</div></div>
+      <div class="time-box"><div class="time-num" id="cdM">${pad(state.cd.m)}</div><div class="time-lbl">minutos</div></div>
+      <div class="time-box"><div class="time-num" id="cdS">${pad(state.cd.s)}</div><div class="time-lbl">segundos</div></div>
+    </div>
+  `;
+}
+
+function updateCountdown() {
+  const ms = RACE - new Date();
+  if (ms <= 0) { state.cd = {d:0, h:0, m:0, s:0}; }
+  else {
+    state.cd = {
+      d: Math.floor(ms / 86400000),
+      h: Math.floor((ms % 86400000) / 3600000),
+      m: Math.floor((ms % 3600000) / 60000),
+      s: Math.floor((ms % 60000) / 1000),
+    };
+  }
+  const h = $('cdH'), m = $('cdM'), s = $('cdS');
+  if (h) h.textContent = pad(state.cd.h);
+  if (m) m.textContent = pad(state.cd.m);
+  if (s) s.textContent = pad(state.cd.s);
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: TAB BAR
+// ═══════════════════════════════════════════════════════════
+function renderTabBar() {
+  const tabs = [
+    ['today','HOY',ICONS.today],
+    ['plan','PLAN',ICONS.plan],
+    ['nutri','COMIDA',ICONS.nutri],
+    ['recover','RECOVERY',ICONS.recover],
+    ['arsenal','ARSENAL',ICONS.arsenal],
+  ];
+  $('tabbar').innerHTML = tabs.map(([id,lbl,icon])=>`
+    <button class="tab ${state.tab===id?'active':''}" onclick="setTab('${id}')">
+      ${icon}
+      <span class="tab-label">${lbl}</span>
+    </button>
+  `).join('');
+}
+
+function setTab(t) {
+  state.tab = t;
+  renderTabBar();
+  renderContent();
+  $('content').scrollTop = 0;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: WORKOUT CARD
+// ═══════════════════════════════════════════════════════════
+function workoutCard(n, p, showBtn) {
+  if (!p) return '';
+  const isDone = state.done.has(n);
+  return `
+    <div class="card">
+      ${badge(p.type, p.badge)}
+      <div class="workout-title">${esc(p.label)}</div>
+      ${p.km ? `<div class="chips">
+        <span class="chip">📍 ${p.km}km</span>
+        ${p.pace ? `<span class="chip">⚡ ${esc(p.pace)}</span>` : ''}
+      </div>` : ''}
+      <div class="workout-desc">${esc(p.desc)}</div>
+      ${showBtn ? `<button class="btn ${isDone?'btn-done':''}" onclick="toggle(${n})">
+        ${isDone ? '✓ COMPLETADO HOY' : 'MARCAR COMO COMPLETO'}
+      </button>` : ''}
+    </div>
+  `;
+}
+
+function toggle(n) {
+  if (state.done.has(n)) state.done.delete(n);
+  else state.done.add(n);
+  saveDone();
+  renderContent();
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: TODAY
+// ═══════════════════════════════════════════════════════════
+function renderToday() {
+  const today = getDayNum();
+  const p = plan(today);
+  const daysLeft = Math.max(0, 72 - today);
+  const isRun = p && p.type && p.type.indexOf('RUN') === 0;
+
+  let html = `
+    <div class="date-strip">
+      <div class="date-day">${fmtFull(getDate(today))}</div>
+      <div class="date-counter">DÍA ${today} · ${blockName(today)}</div>
+    </div>
+    ${workoutCard(today, p, true)}
+  `;
+
+  if (isRun) {
+    html += `
+      <div class="section-title">Antes del Run · Calentamiento</div>
+      <div class="card">
+        ${WU.map((w,i)=>`
+          <div class="ex">
+            <div class="ex-num">${i+1}</div>
+            <div class="ex-body">
+              <div class="ex-name">${esc(w.n)}</div>
+              <div class="ex-detail">${esc(w.w)}</div>
+            </div>
+            <div class="ex-time">${esc(w.d)}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section-title">Después del Run · Recuperación</div>
+      <div class="card">
+        ${[
+          ['1','Enfriamiento','3-5 min caminata. No parés de golpe.','5 min'],
+          ['2','Foam roller','Pantorrillas, cuádriceps, IT band — 60-90s por zona.','15 min'],
+          ['3','Estiramiento','45-60s por posición mínimo.','15 min'],
+          ['4','Ducha contraste','1min frío → 2min caliente × 4. Terminá en frío.','15 min'],
+          ['5','Ventana de nutrición','Proteína + carbs en los primeros 30min.','inmediato'],
+        ].map(([n,nm,dt,r])=>`
+          <div class="ex">
+            <div class="ex-num">${n}</div>
+            <div class="ex-body">
+              <div class="ex-name">${nm}</div>
+              <div class="ex-detail">${dt}</div>
+            </div>
+            <div class="ex-time">${r}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  html += `<div class="section-title">Nutrición de Hoy</div><div class="card">`;
+  if (isRun) {
+    html += `
+      <div class="rule"><span class="rule-dot">→</span><div>60-90min antes: banana + mantequilla de maní o avena</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>30min antes: café negro si es sesión intensa</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>Post-run ventana 30min: proteína + carbs simples</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>Agua mínimo 3.5L hoy</div></div>
+    `;
+  } else if (p && p.type === 'GYM') {
+    html += `
+      <div class="rule"><span class="rule-dot">→</span><div>Pre-gym: comida completa 1.5h antes</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>Post-gym: batido de proteína + fruta inmediatamente</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>Creatina 5g hoy también — sin excepción</div></div>
+    `;
+  } else {
+    html += `
+      <div class="rule"><span class="rule-dot">→</span><div>Día de descanso: alimentación limpia. No compensés ni restringás.</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>Proteína igual de importante: 150g mínimo</div></div>
+      <div class="rule"><span class="rule-dot">→</span><div>Magnesio antes de dormir, siempre</div></div>
+    `;
+  }
+  html += `</div>`;
+
+  if (daysLeft <= 7 && daysLeft > 0) {
+    html += `<div class="motiv"><div class="motiv-text">🔥 ÚLTIMA SEMANA. Todo lo que hiciste durante 10 semanas vive en lo que pasa el 25 de julio. Confiá en el entrenamiento.</div></div>`;
+  }
+
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: PLAN
+// ═══════════════════════════════════════════════════════════
+function renderPlan() {
+  const today = getDayNum();
+  const heads = ['V','S','D','L','M','X','J'];
+
+  let calCells = '';
+  for (let n = 1; n <= 72; n++) {
+    const p = plan(n);
+    const t = p ? (TC[p.type] || TC.RUN_EASY) : TC.REST;
+    const isT = n === today;
+    const isDone = state.done.has(n);
+    const isRace = n === 72;
+
+    calCells += `
+      <button class="cal-cell ${isT?'cal-cell-today':''} ${isDone?'cal-cell-done':''} ${isRace?'cal-cell-race':''}"
+        style="background:${isRace?'':t.bg}; color:${t.c};"
+        onclick="openDay(${n})">${n}</button>
+    `;
+  }
+
+  const legend = [
+    ['RUN_EASY','Fácil'], ['RUN_LONG','Largo'], ['RUN_INTERVALS','Intervalos'],
+    ['RUN_TEMPO','Tempo'], ['GYM','Gym'], ['REST','Descanso'], ['RACE','Carrera 🏁'],
+  ];
+
+  const blocks = [
+    {l:'BLOQUE 1 · BASE',         d:'Días 1-21 · 15 May → 4 Jun',  c:TC.RUN_EASY.c,      desc:'Construir base aeróbica. Runs fáciles, primeros largos.'},
+    {l:'BLOQUE 2 · DESARROLLO',   d:'Días 22-42 · 5 Jun → 25 Jun', c:TC.RUN_TEMPO.c,     desc:'Intervalos y tempo. Primera vez en 12km en la semana 6.'},
+    {l:'BLOQUE 3 · VELOCIDAD',    d:'Días 43-63 · 26 Jun → 16 Jul',c:TC.RUN_LONG.c,      desc:'Intervalos avanzados. Bajar ritmo. Simulacro de carrera.'},
+    {l:'BLOQUE 4 · TAPER',        d:'Días 64-71 · 17 Jul → 24 Jul',c:TC.RUN_STRIDES.c,   desc:'Reducir carga. Llegar fresco y descansado al 25.'},
+    {l:'🏁 CARRERA',              d:'Día 72 · 25 Jul · 4:00pm',     c:TC.RACE.c,          desc:'Hans vs 12km. Todo el entrenamiento se cobra acá.'},
+  ];
+
+  return `
+    <div class="section-title">Calendario · 72 días</div>
+    <div class="cal-legend">
+      ${legend.map(([t,n])=>`<div class="cal-leg-item"><div class="cal-leg-dot" style="background:${TC[t].c}"></div>${n}</div>`).join('')}
+    </div>
+    <div class="cal-head">${heads.map(h=>`<div class="cal-head-cell">${h}</div>`).join('')}</div>
+    <div class="cal-grid">${calCells}</div>
+
+    <div class="section-title">Bloques de Entrenamiento</div>
+    ${blocks.map(b=>`
+      <div class="block" style="border-left:3px solid ${b.c}">
+        <div class="block-title" style="color:${b.c}">${b.l}</div>
+        <div class="block-date">${b.d}</div>
+        <div class="block-desc">${b.desc}</div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function openDay(n) {
+  const p = plan(n);
+  if (!p) return;
+  const isDone = state.done.has(n);
+  $('modalBody').innerHTML = `
+    <h3>DÍA ${n} · ${fmt(getDate(n))} · ${blockName(n)}</h3>
+    ${badge(p.type, p.badge)}
+    <div class="workout-title" style="font-size:24px">${esc(p.label)}</div>
+    ${p.km ? `<div class="chips">
+      <span class="chip">📍 ${p.km}km</span>
+      ${p.pace ? `<span class="chip">⚡ ${esc(p.pace)}</span>` : ''}
+    </div>` : ''}
+    <div class="workout-desc">${esc(p.desc)}</div>
+    <button class="btn ${isDone?'btn-done':''}" onclick="toggleModal(${n})">
+      ${isDone ? '✓ COMPLETADO' : 'MARCAR COMO COMPLETO'}
+    </button>
+  `;
+  $('modalBg').classList.add('show');
+}
+
+function toggleModal(n) {
+  toggle(n);
+  openDay(n);
+}
+
+function closeModal() {
+  $('modalBg').classList.remove('show');
+}
+
+$('modalBg').addEventListener('click', e => {
+  if (e.target === $('modalBg')) closeModal();
+});
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: NUTRICIÓN
+// ═══════════════════════════════════════════════════════════
+function renderNutri() {
+  let nutContent = '';
+
+  if (state.nut === 'pre') {
+    nutContent = `
+      <div class="card" style="border-left:3px solid var(--orange)">
+        <div style="font-size:11px;font-weight:800;color:var(--orange);letter-spacing:1.5px;margin-bottom:12px">60-90 MIN ANTES</div>
+        ${['Banana + mantequilla de maní (opción ideal)','Tostada con miel','Avena con fruta','Yogur + granola'].map(f=>`<div class="rule"><span class="rule-dot">✓</span><div>${f}</div></div>`).join('')}
+        <div style="font-size:11px;font-weight:800;color:var(--orange);letter-spacing:1.5px;margin:18px 0 12px">30 MIN ANTES</div>
+        <div class="rule"><span class="rule-dot">✓</span><div>Café negro — el mejor ergogénico gratis</div></div>
+        <div class="rule"><span class="rule-dot">✓</span><div>Gel energético si corrés más de 10km</div></div>
+      </div>
+    `;
+  } else if (state.nut === 'durante') {
+    const blocks = [
+      ['MENOS DE 45 MIN','Solo agua si tenés sed. No necesitás nada más.','var(--blue)'],
+      ['45 – 75 MINUTOS','Agua en cada estación. Electrolitos si hay calor fuerte.','var(--orange)'],
+      ['MÁS DE 75 MINUTOS','Electrolitos cada 20-25 min. Gel energético en km 6-7 opcional.','var(--red)'],
+    ];
+    nutContent = `<div class="card" style="border-left:3px solid var(--orange)">
+      ${blocks.map((b,i)=>`
+        <div style="${i<2?'margin-bottom:18px':''}">
+          <div style="font-size:11px;font-weight:800;color:${b[2]};letter-spacing:1.5px;margin-bottom:8px">${b[0]}</div>
+          <div style="font-size:14px;color:var(--label-2);line-height:1.55">${b[1]}</div>
+        </div>
+      `).join('')}
+    </div>`;
+  } else {
+    nutContent = `
+      <div class="card" style="border-left:3px solid var(--green)">
+        <div style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:1.5px;margin-bottom:12px">0-30 MIN · VENTANA CRÍTICA</div>
+        ${['Batido de proteína + banana','500-750ml agua con electrolitos','Huevos con tostada si preferís comida real'].map(f=>`<div class="rule"><span class="rule-dot" style="color:var(--green)">✓</span><div>${f}</div></div>`).join('')}
+        <div style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:1.5px;margin:18px 0 12px">1-2 HORAS DESPUÉS</div>
+        <div class="rule"><span class="rule-dot" style="color:var(--green)">✓</span><div>Comida completa: proteína + carbohidratos + vegetales</div></div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="motiv">
+      <div class="motiv-text"><strong>Meta:</strong> bajar 3-4kg en 10 semanas. Cada kg menos = 2 segundos por km más rápido en la carrera.</div>
+    </div>
+
+    <div class="section-title">Reglas Base</div>
+    <div class="card">
+      ${RULES.map(r=>`<div class="rule"><span class="rule-dot">→</span><div>${esc(r)}</div></div>`).join('')}
+    </div>
+
+    <div class="section-title">Plan Diario de Comidas</div>
+    <div class="card">
+      ${MEALS.map(m=>`
+        <div class="meal">
+          <div class="meal-name">${esc(m.m)}</div>
+          <div class="meal-food">${esc(m.f)}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-title">Nutrición por Momento</div>
+    <div class="segment">
+      <button class="${state.nut==='pre'?'active':''}" onclick="setNut('pre')">🍌 Pre-Run</button>
+      <button class="${state.nut==='durante'?'active':''}" onclick="setNut('durante')">🏃 Durante</button>
+      <button class="${state.nut==='post'?'active':''}" onclick="setNut('post')">⚡ Post-Run</button>
+    </div>
+    ${nutContent}
+  `;
+}
+
+function setNut(n) {
+  state.nut = n;
+  renderContent();
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: RECUPERAR
+// ═══════════════════════════════════════════════════════════
+function renderRecover() {
+  return `
+    <div class="warn">
+      <div class="warn-title">⚠ PANTORRILLAS · PROTOCOLO URGENTE</div>
+      <div class="rule"><span class="rule-dot" style="color:var(--yellow)">★</span><div>Heel raises ANTES de correr: 3×15 lentos — siempre, sin excepción</div></div>
+      <div class="rule"><span class="rule-dot" style="color:var(--yellow)">★</span><div>Tenis de CORRER, no de gym — verificá esto urgente</div></div>
+      <div class="rule"><span class="rule-dot" style="color:var(--yellow)">★</span><div>Pisada mediopié — no aterrizés con el talón</div></div>
+      <div class="rule"><span class="rule-dot" style="color:var(--yellow)">★</span><div>Magnesio antes de dormir — reduce calambres significativamente</div></div>
+      <div class="rule"><span class="rule-dot" style="color:var(--yellow)">★</span><div>Estiramiento 60s × lado post-run sin excepción</div></div>
+    </div>
+
+    <div class="section-title">Calentamiento · 8-10 min</div>
+    <div class="card">
+      ${WU.map((w,i)=>`
+        <div class="ex">
+          <div class="ex-num">${i+1}</div>
+          <div class="ex-body">
+            <div class="ex-name">${esc(w.n)}</div>
+            <div class="ex-detail">${esc(w.w)}</div>
+          </div>
+          <div class="ex-time">${esc(w.d)}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-title">Estiramiento Post-Run · 15 min</div>
+    <div class="card">
+      <div style="font-size:13px;color:var(--label-3);margin-bottom:8px;line-height:1.5">Mínimo 45-60s por posición. El músculo necesita tiempo para ceder.</div>
+      ${ST.map((s,i)=>`
+        <div class="ex">
+          <div class="ex-num">${i+1}</div>
+          <div class="ex-body">
+            <div class="ex-name">${esc(s.n)}</div>
+            <div class="ex-detail">${esc(s.c)}</div>
+          </div>
+          <div class="ex-time">${esc(s.d)}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-title">Protocolo Completo Post-Run</div>
+    <div class="card">
+      ${[
+        ['1','Enfriamiento','3-5 min caminata. No parés de golpe — la sangre necesita regresar.','5 min'],
+        ['2','Foam roller','Pantorrillas, cuádriceps, IT band. 60-90s por zona. Va a doler.','15 min'],
+        ['3','Estiramiento','45-60s mínimo por posición. Ver lista arriba.','15 min'],
+        ['4','Ducha contraste','1min frío → 2min caliente × 4. Terminá en frío.','15 min'],
+        ['5','Nutrición','Proteína + carbs en los primeros 30 min.','inmediato'],
+        ['6','Hidratación','500-750ml con electrolitos o agua+sal+limón.','continuo'],
+      ].map(([n,nm,dt,r])=>`
+        <div class="ex">
+          <div class="ex-num">${n}</div>
+          <div class="ex-body">
+            <div class="ex-name">${nm}</div>
+            <div class="ex-detail">${dt}</div>
+          </div>
+          <div class="ex-time">${r}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-title">Mentalidad · Cuando Querés Parar</div>
+    ${MN.map(m=>`
+      <div class="mental">
+        <div class="mental-title">${esc(m.t)}</div>
+        <div class="mental-desc">${esc(m.d)}</div>
+      </div>
+    `).join('')}
+
+    <div class="section-title">Herramientas · Comprar</div>
+    <div class="card">
+      ${[
+        ['Tenis de correr','₡30,000-80,000','Primero que comprás. No negociable.','var(--red)'],
+        ['Foam Roller','₡5,000-15,000','Post-run siempre. Pre-run en zonas tensas.','var(--green)'],
+        ['Bandas de resistencia','₡3,000-8,000','Warm-up y fortalecimiento glúteo medio.','var(--green)'],
+        ['Medias de compresión','₡10,000-25,000','Post-run largo. Recuperación vascular.','var(--blue)'],
+        ['Botella 1L+','₡2,000-10,000','3.5L mínimo en días de entrenamiento.','var(--blue)'],
+      ].map(([nm,pr,wh,c])=>`
+        <div class="ex">
+          <div class="ex-body">
+            <div class="ex-name">${nm}</div>
+            <div class="ex-detail">${wh}</div>
+          </div>
+          <div class="ex-time" style="color:${c}">${pr}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: ARSENAL
+// ═══════════════════════════════════════════════════════════
+function renderArsenal() {
+  const groups = [
+    {p:1, label:'⭐ Prioridad 1 · Indispensables', c:'var(--red)',    bg:'rgba(255,69,58,0.1)',  bdr:'rgba(255,69,58,0.3)'},
+    {p:2, label:'⚡ Prioridad 2 · Muy Recomendados', c:'var(--orange)', bg:'rgba(255,159,10,0.1)', bdr:'rgba(255,159,10,0.3)'},
+    {p:3, label:'💡 Prioridad 3 · Opcionales',      c:'var(--blue)',   bg:'rgba(10,132,255,0.1)', bdr:'rgba(10,132,255,0.3)'},
+  ];
+
+  let html = `
+    <div class="motiv">
+      <div class="motiv-text">Solo suplementos con evidencia real. Sin marketing. Sin tirarle plata a lo que no funciona.</div>
+    </div>
+  `;
+
+  groups.forEach(g => {
+    html += `<div class="section-title">${g.label}</div>`;
+    SP.filter(s => s.p === g.p).forEach(s => {
+      html += `
+        <div class="supp" style="background:${g.bg}; border:1px solid ${g.bdr}">
+          <div class="supp-name">${esc(s.n)}</div>
+          <div class="supp-meta" style="color:${g.c}">${esc(s.dose)} · ${esc(s.when)}</div>
+          <div class="supp-why">${esc(s.why)}</div>
+        </div>
+      `;
+    });
+  });
+
+  html += `
+    <div class="section-title">❌ No comprés esto</div>
+    <div class="card">
+      ${['BCAAs si ya tomás proteína suficiente — dinero tirado','Pre-workouts cargados de estimulantes para running','Colágeno como suplemento muscular — no funciona así'].map(x=>`
+        <div class="rule"><span class="rule-dot" style="color:var(--red)">✕</span><div style="text-decoration:line-through;color:var(--label-3)">${esc(x)}</div></div>
+      `).join('')}
+    </div>
+
+    <div class="section-title">Timing Diario</div>
+    <div class="card">
+      ${[
+        {t:'☀️ AM · Con desayuno',  items:['Vitamina D3 2,000-4,000 IU','Omega-3 2-3g','Creatina 5g']},
+        {t:'⚡ Pre-Run (30-45 min)', items:['Café negro — siempre','Beta-alanina opcional']},
+        {t:'🥤 Post-Run / Post-Gym', items:['Proteína en polvo 25-30g','Electrolitos si fue run largo']},
+        {t:'🌙 Antes de dormir',     items:['Magnesio 300-400mg — todos los días']},
+      ].map(g=>`
+        <div style="margin-bottom:14px">
+          <div style="font-size:12px;font-weight:800;color:var(--orange);letter-spacing:0.5px;margin-bottom:8px">${g.t}</div>
+          ${g.items.map(it=>`<div class="rule"><span class="rule-dot">→</span><div>${esc(it)}</div></div>`).join('')}
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER: ROUTER
+// ═══════════════════════════════════════════════════════════
+function renderContent() {
+  let inner = '';
+  switch (state.tab) {
+    case 'today':   inner = renderToday(); break;
+    case 'plan':    inner = renderPlan(); break;
+    case 'nutri':   inner = renderNutri(); break;
+    case 'recover': inner = renderRecover(); break;
+    case 'arsenal': inner = renderArsenal(); break;
+  }
+  $('content').innerHTML = `<div class="fade">${inner}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+function init() {
+  loadDone();
+  renderHero();
+  renderTabBar();
+  renderContent();
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
+init();
+</script>
+</body>
+</html>
